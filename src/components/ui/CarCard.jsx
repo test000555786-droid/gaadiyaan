@@ -10,7 +10,7 @@ const CarCard = ({ car }) => {
           alt={`${car.make} ${car.model}`} 
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
       </div>
 
       <div className="p-4 flex flex-col flex-grow">
