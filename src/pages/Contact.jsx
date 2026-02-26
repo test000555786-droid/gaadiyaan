@@ -1,125 +1,135 @@
 import { useState } from 'react';
 import Container from '../components/layout/Container';
-import Button from '../components/ui/Button';
 
 const Contact = () => {
-  const [status, setStatus] = useState(null);
+  // --- FORM STATE ---
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: ''
+  });
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setStatus('success');
-    e.target.reset();
-    setTimeout(() => setStatus(null), 5000); // Clear message after 5 seconds
+  // IMPORTANT: Replace this with your actual WhatsApp number (include country code, no + or spaces)
+  // Example for India: "919876543210"
+  const WHATSAPP_NUMBER = "1234567890"; 
+
+  // --- HANDLER 1: Chat on WhatsApp Button ---
+  const handleDirectChat = () => {
+    const message = "Hi Gaadiyaan team! I have a general inquiry.";
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
-  const inputStyle = "w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-600 outline-none transition-all";
+  // --- HANDLER 2: Send Message Form Submit ---
+  const handleFormSubmit = (e) => {
+    e.preventDefault(); // Prevents page reload
+    
+    // Format the form data into a neat WhatsApp message
+    const message = `*New Contact Form Submission!*\n\n👤 *Name:* ${formData.name}\n✉️ *Email:* ${formData.email}\n📞 *Phone:* ${formData.phone}\n\n💬 *Message:*\n${formData.message}`;
+    
+    // Open WhatsApp with the pre-filled message
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+
+    // Clear the form after sending
+    setFormData({ name: '', email: '', phone: '', message: '' });
+  };
+
+  const inputStyle = "w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 focus:ring-2 focus:ring-red-800 outline-none transition-all font-medium text-slate-900";
 
   return (
-    <div className="bg-gray-50 min-h-screen py-16 pt-25">
+    <div className="bg-g-bg min-h-screen pt-32 pb-20">
       <Container>
-        <div className="text-center mb-16 max-w-2xl mx-auto">
-          <h1 className="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Get in Touch</h1>
-          <p className="text-lg text-gray-600">
-            Whether you're a buyer looking for a specific car, or a dealer wanting to join our platform, our team is here to help.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           
-          {/* Left Column: Contact Info */}
-          <div className="p-10 lg:p-14 bg-gray-900 text-white flex flex-col justify-between">
-            <div>
-              <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
-              <p className="text-gray-400 mb-10">Fill out the form and our team will get back to you within 24 hours.</p>
-              
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center text-blue-400 text-xl">📞</div>
-                  <div>
-                    <p className="text-sm text-gray-400">Phone Support</p>
-                    <p className="font-semibold text-lg">1-800-CAR-MRKT</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center text-blue-400 text-xl">✉️</div>
-                  <div>
-                    <p className="text-sm text-gray-400">Email Address</p>
-                    <p className="font-semibold text-lg">support@carmarket.com</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gray-800 rounded-xl flex items-center justify-center text-blue-400 text-xl">🏢</div>
-                  <div>
-                    <p className="text-sm text-gray-400">Headquarters</p>
-                    <p className="font-semibold text-lg">123 Auto Boulevard, Tech City</p>
-                  </div>
-                </div>
+          {/* LEFT COLUMN: TEXT & CONTACT INFO */}
+          <div>
+            <h1 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
+              Get in Touch
+            </h1>
+            <p className="text-lg text-gray-600 mb-10 font-medium leading-relaxed max-w-md">
+              Have questions about a vehicle, need help financing, or want to register as a dealer? Our team is ready to assist you.
+            </p>
+
+            <div className="flex items-center gap-4 mb-10 bg-white p-4 rounded-2xl w-max shadow-sm border border-gray-100">
+              <div className="w-12 h-12 bg-red-50 text-red-800 rounded-xl flex items-center justify-center text-xl shadow-sm border border-red-100">
+                📞
+              </div>
+              <div>
+                <p className="text-sm font-bold text-gray-500 uppercase tracking-wider">Dealer Support</p>
+                <p className="text-lg font-black text-slate-900">1-800-GAADIYAAN</p>
               </div>
             </div>
 
-            <div className="mt-16">
-              <h4 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Follow Us</h4>
-              <div className="flex gap-4">
-                <div className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center cursor-pointer hover:bg-blue-600 transition">🌐</div>
-                <div className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center cursor-pointer hover:bg-blue-600 transition">📷</div>
-                <div className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center cursor-pointer hover:bg-blue-600 transition">💼</div>
-              </div>
-            </div>
+            {/* FIXED: Added type="button" so it doesn't act like a form submit */}
+            <button 
+              type="button"
+              onClick={handleDirectChat}
+              className="flex items-center gap-3 px-8 py-4 rounded-2xl font-bold border-2 border-red-700 text-red-700 hover:bg-red-700 hover:text-white transition-all duration-300 shadow-lg shadow-red-900/10"
+            >
+              <span className="text-xl">💬</span>
+              Chat on WhatsApp
+            </button>
           </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="p-10 lg:p-14">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8">Send us a message</h3>
-            
-            {status === 'success' && (
-              <div className="bg-green-50 text-green-700 p-4 rounded-xl mb-8 font-medium border border-green-200 flex items-center gap-3">
-                <span>✅</span> Message sent successfully! We will be in touch shortly.
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">First Name</label>
-                  <input type="text" required className={inputStyle} placeholder="John" />
-                </div>
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Last Name</label>
-                  <input type="text" required className={inputStyle} placeholder="Doe" />
-                </div>
+          {/* RIGHT COLUMN: CONTACT FORM */}
+          <div className="bg-white p-8 md:p-10 rounded-[2.5rem] shadow-2xl shadow-slate-200/50 border border-white">
+            <form onSubmit={handleFormSubmit} className="space-y-5">
+              
+              <div>
+                <input 
+                  type="text" 
+                  required 
+                  placeholder="Your Name" 
+                  className={inputStyle}
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                <input type="email" required className={inputStyle} placeholder="john@example.com" />
+                <input 
+                  type="email" 
+                  required 
+                  placeholder="Your Email" 
+                  className={inputStyle}
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Subject</label>
-                <select className={inputStyle} required>
-                  <option value="">Select a topic</option>
-                  <option value="buy">I want to buy a car</option>
-                  <option value="dealer">I am a dealer wanting to join</option>
-                  <option value="support">Technical Support</option>
-                  <option value="other">Other Inquiry</option>
-                </select>
+                <input 
+                  type="tel" 
+                  required 
+                  placeholder="Phone Number" 
+                  className={inputStyle}
+                  value={formData.phone}
+                  onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Message</label>
                 <textarea 
                   required 
-                  rows="5" 
-                  className={`${inputStyle} resize-none`} 
-                  placeholder="How can we help you today?"
+                  placeholder="How can we help?" 
+                  rows="4" 
+                  className={`${inputStyle} resize-none`}
+                  value={formData.message}
+                  onChange={(e) => setFormData({...formData, message: e.target.value})}
                 ></textarea>
               </div>
 
-              <Button type="submit" variant="primary" className="w-full">
+              {/* FIXED: Using bg-red-700 to guarantee visibility on load! */}
+              <button 
+                type="submit" 
+                className="w-full bg-red-700 hover:bg-red-800 text-white font-bold py-4 px-6 rounded-xl shadow-xl shadow-red-900/20 transition-all duration-300 text-lg mt-2"
+              >
                 Send Message
-              </Button>
+              </button>
+              
             </form>
           </div>
+
         </div>
       </Container>
     </div>

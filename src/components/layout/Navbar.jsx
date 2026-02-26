@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Button from '../ui/Button';
+import 'remixicon/fonts/remixicon.css'
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -61,13 +62,25 @@ const Navbar = () => {
 <div className="relative flex items-center h-full w-40 md:w-26"> 
   <Link 
     to="/" 
-    className="absolute -left-8 right-20 top-1/2 -translate-y-4/9 transition-transform hover:scale-105 duration-300 z-[60]"
+    className={`
+  absolute 
+  left-0 top-1/2 -translate-y-1/2
+  md:-left-8 md:right-20
+  transition-all duration-500 hover:scale-105 z-[60]
+  ${
+    isAtTop
+      ? "md:-translate-y-4/9"
+      : "md:-translate-y-[48%]"
+  }
+`}
   >
     <img 
       src="/logo2.png" 
-      alt="Gaadiyaan Logo" 
-      /* You can now make this h-20 or even h-24 without moving the navbar! */
-      className="h-20 md:h-48 w-auto object-contain drop-shadow-2xl max-w-none" 
+      alt="Gaadiyaan Logo"
+      className="
+        h-30 sm:h-34 md:h-48
+        w-auto object-contain drop-shadow-2xl max-w-none
+      " 
     />
   </Link>
 </div>
@@ -96,9 +109,8 @@ const Navbar = () => {
             ) : (
               <Link to="/login">
                 {/* FIXED: Dealer login button is explicitly red-700, pill-shaped */}
-                <button className="text-sm flex items-center gap-2 gradient-animate text-white px-6 py-2 rounded-full cursor-pointer hover:scale-105 transition-all duration-300 shadow-lg font-bold">
-  Dealer Login
-</button>
+                <button className="text-sm flex items-center gap-2 gradient-animate text-white px-6 py-2 rounded-full cursor-pointer hover:scale-105 transition-all duration-300 shadow-lg font-bold"><i class="ri-user-line"></i>LogIn</button>
+  
               </Link>
             )}
           </div>
@@ -116,7 +128,7 @@ const Navbar = () => {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-g-bg/95 backdrop-blur-xl absolute w-full top-full left-0 transition-all shadow-xl rounded-b-2xl">
+        <div className="md:hidden bg-g-bg/95 bg-white absolute w-full top-full left-0 transition-all shadow-xl rounded-b-2xl">
           <div className="px-4 pt-4 pb-8 space-y-2 flex flex-col">
             <NavLink to="/" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-g-red bg-white' : 'text-g-navy hover:text-g-red hover:bg-white/50'}`}>Home</NavLink>
             <NavLink to="/all-cars" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-g-red bg-white' : 'text-g-navy hover:text-g-red hover:bg-white/50'}`}>Browse Cars</NavLink>

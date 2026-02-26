@@ -21,6 +21,6 @@ export const mockDealers = [
     rating: 4.9,
     inventoryCount: 18,
     location: 'Uptown Boulevard',
-    imageUrl: 'https://images.unsplash.com/photo-1615887023516-9fcbafeae11b?auto=format&fit=crop&q=80&w=800'
+    imageUrl: 'https://img.indianautosblog.com/2021/12/30/audi-approved-plus-ahmedabad-84cd.jpg'
   }
 ];
