@@ -89,6 +89,7 @@ const Navbar = () => {
           <nav className="hidden md:flex space-x-8 items-center  ">
             <NavLink to="/" className={navLinkStyle}>Home</NavLink>
             <NavLink to="/all-cars" className={navLinkStyle}>Browse Cars</NavLink>
+            <NavLink to="/luxury" className={navLinkStyle}>Premium Cars</NavLink>
             <NavLink to="/dealers" className={navLinkStyle}>Dealers</NavLink>
             <NavLink to="/about" className={navLinkStyle}>About</NavLink>
             <NavLink to="/contact" className={navLinkStyle}>Contact</NavLink>
@@ -132,6 +133,7 @@ const Navbar = () => {
           <div className="px-4 pt-4 pb-8 space-y-2 flex flex-col">
             <NavLink to="/" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-g-red bg-white' : 'text-g-navy hover:text-g-red hover:bg-white/50'}`}>Home</NavLink>
             <NavLink to="/all-cars" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-g-red bg-white' : 'text-g-navy hover:text-g-red hover:bg-white/50'}`}>Browse Cars</NavLink>
+            <NavLink to="/luxury" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-red-800 bg-white shadow-sm' : 'text-slate-900 hover:text-red-800 hover:bg-white/50'}`}>Premium Collection</NavLink>
             <NavLink to="/dealers" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-g-red bg-white' : 'text-g-navy hover:text-g-red hover:bg-white/50'}`}>Dealers</NavLink>
             <NavLink to="/about" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-g-red bg-white' : 'text-g-navy hover:text-g-red hover:bg-white/50'}`}>About</NavLink>
             <NavLink to="/contact" onClick={() => setIsMobileMenuOpen(false)} className={({isActive}) => `block px-4 py-3 text-base font-bold rounded-xl transition-colors ${isActive ? 'text-g-red bg-white' : 'text-g-navy hover:text-g-red hover:bg-white/50'}`}>Contact</NavLink>

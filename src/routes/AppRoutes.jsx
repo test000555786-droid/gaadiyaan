@@ -12,7 +12,9 @@ import Contact from '../pages/Contact';
 import FeaturedCars from '../pages/FeaturedCars';
 import MostSearchedCars from '../pages/MostSearchedCars';
 import AllCars from '../pages/AllCars'; // 1. Import the new page
+import LuxuryCars from '../pages/LuxuryCars';
 import AdminDashboard from '../pages/AdminDashboard';
+
 
 const AppRoutes = () => {
   return (
@@ -30,6 +32,8 @@ const AppRoutes = () => {
       {/* Add the two new routes below: */}
       <Route path="/featured" element={<FeaturedCars />} />
       <Route path="/most-searched" element={<MostSearchedCars />} />
+      
+      <Route path="/luxury" element={<LuxuryCars />} />
       
       <Route path="/admin" element={<AdminDashboard />} />
       <Route path="*" element={<NotFound />} />

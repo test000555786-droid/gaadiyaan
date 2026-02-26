@@ -25,7 +25,7 @@ const Hero = () => {
       {/* Background Image & Gradient Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="hero-page.jpg" 
+          src="hero-page3.webp" 
           alt="Premium Sports Car" 
           className="w-full h-full object-cover object-center"
         />

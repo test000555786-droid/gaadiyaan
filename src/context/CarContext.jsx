@@ -27,6 +27,10 @@ export const CarProvider = ({ children }) => {
   // Derived state for the frontend
   const featuredCars = inventory.filter(car => car.isFeatured);
   const mostSearchedCars = inventory.filter(car => car.isMostSearched);
+  const premiumBrands = ['BMW', 'Mercedes-Benz', 'Audi', 'Porsche', 'Lexus', 'Land Rover', 'Jaguar', 'Tesla'];
+  const luxuryCars = inventory.filter(car => 
+    premiumBrands.includes(car.make) || car.price >= 2000000 // Assumes 20 Lakhs+ is luxury
+  );
   const brands = [...new Set(inventory.map(car => car.make))].sort();
 
   const getModelsByBrand = (brand) => {
@@ -42,6 +46,7 @@ export const CarProvider = ({ children }) => {
   const toggleMostSearched = (id) => {
     setInventory(inventory.map(car => car.id === id ? { ...car, isMostSearched: !car.isMostSearched } : car));
   };
+  
 
   const deleteVehicle = (id) => {
     setInventory(inventory.filter(car => car.id !== id));
@@ -72,6 +77,7 @@ export const CarProvider = ({ children }) => {
       cars: inventory,
       featuredCars,
       mostSearchedCars,
+      luxuryCars,
       brands,
       dealers,
       getModelsByBrand,

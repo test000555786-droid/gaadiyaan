@@ -43,6 +43,7 @@ const Footer = () => {
             <ul className="space-y-4 text-sm font-medium text-g-highlight">
               <li><Link to="/all-cars" className="hover:text-g-base transition-colors">Browse All Cars</Link></li>
               <li><Link to="/featured" className="hover:text-g-base transition-colors">Featured Collection</Link></li>
+              <li><Link to="/luxury" className="hover:text-g-base transition-colors">Premium Car Collection</Link></li>
               <li><Link to="/most-searched" className="hover:text-g-base transition-colors">Trending Vehicles</Link></li>
               <li><Link to="/dealers" className="hover:text-g-base transition-colors">Our Partner Dealers</Link></li>
             </ul>

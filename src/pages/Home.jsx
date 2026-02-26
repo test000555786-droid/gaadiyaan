@@ -6,8 +6,11 @@ import CarSlider from "../components/home/CarSlider";
 import CarCard from "../components/ui/CarCard";
 import Button from "../components/ui/Button";
 
+
 const Home = () => {
-  const { cars, featuredCars, mostSearchedCars } = useCarContext();
+ 
+  const { cars, featuredCars, mostSearchedCars, luxuryCars } = useCarContext();
+ 
 
   const [sort, setSort] = useState("newest");
 
@@ -66,6 +69,26 @@ const Home = () => {
         viewAllLink="/featured"
       />
 
+      {luxuryCars.length > 0 && (
+
+  <div className="bg-slate-900 py-14 my-12 shadow-inner border-y-4 border-red-800">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <CarSlider
+      title={
+        <span className="bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500 bg-[length:200%_200%] animate-goldShimmer bg-clip-text text-transparent ">
+          The Premium Collection
+        </span>
+      }
+      cars={luxuryCars}
+      viewAllLink="/luxury"
+      dark
+    />
+
+  </div>
+</div>
+)}
+
       {/* Browse All Cars Section */}
       <section className="py-20 bg-white max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
@@ -113,7 +136,37 @@ const Home = () => {
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">
           What Our Customers Say
         </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 overflow-x-auto pb-4 snap-x">
+          {[1, 2, 3].map((review) => (
+            <div
+              key={review}
+              className="bg-gray-50 p-8 rounded-2xl border border-gray-100 snap-center min-w-[300px]"
+            >
+              <div className="flex text-yellow-400 mb-4">★★★★★</div>
+              <p className="text-gray-600 mb-6 italic">
+                "Absolutely seamless experience. I found the perfect car within
+                my budget, and the dealer was incredibly helpful. Highly
+                recommend!"
+              </p>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-gray-300 rounded-full overflow-hidden">
+                  <img
+                    src={`https://i.pravatar.cc/150?img=${review * 10}`}
+                    alt="User"
+                  />
+                </div>
+                <div>
+                  <h4 className="font-bold text-gray-900">Alex Johnson</h4>
+                  <p className="text-sm text-gray-500">
+                    Bought a 2021 Toyota Camry
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
+
 
       {/* ===========================
          ✅ UPDATED GET IN TOUCH SECTION
@@ -121,7 +174,7 @@ const Home = () => {
 
       <section className="py-20 bg-g-bg">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          
+         
           <div>
             <h2 className="text-4xl md:text-5xl font-black text-slate-900 mb-6 tracking-tight">
               Get in Touch
